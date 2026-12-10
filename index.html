@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dados do Brasil, direto da fonte</title>
+  <meta name="description" content="Inflação, Selic, dólar, desemprego, correção de valores, sobrevivência de empresas e população com dados oficiais do Banco Central e do IBGE. Também funciona como conector para o Muse, o agente de IA da Meta.">
+  <meta property="og:title" content="Dados do Brasil, direto da fonte">
+  <meta property="og:description" content="Dados oficiais do Banco Central e do IBGE, no navegador ou dentro do Muse.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <p class="selo">Banco Central · IBGE · conector para o Muse</p>
+      <h1>Dados do Brasil, direto da fonte</h1>
+      <p class="sub">Inflação, juros, dólar, desemprego, correção de valores, sobrevivência de empresas e população. Cada número vem da fonte oficial, com a data do dado, e não de memória de uma IA.</p>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <section aria-labelledby="t-indicadores">
+      <h2 id="t-indicadores" class="titulo-secao">Indicadores de hoje</h2>
+      <div id="cartoes" class="cartoes" role="tablist" aria-label="Escolha um indicador para ver o gráfico"></div>
+      <article class="cartao">
+        <div class="titulo-grafico">
+          <h3 id="tituloLinha">Carregando...</h3>
+          <div class="periodos" role="group" aria-label="Período">
+            <button type="button" data-meses="12" class="ativo">12 meses</button>
+            <button type="button" data-meses="36">3 anos</button>
+            <button type="button" data-meses="120">10 anos</button>
+          </div>
+        </div>
+        <div id="graficoLinha" class="grafico"></div>
+        <p id="textoLinha" class="fonte"></p>
+      </article>
+    </section>
+
+    <div class="duas-colunas">
+      <section class="cartao" aria-labelledby="t-correcao">
+        <h2 id="t-correcao">Quanto vale hoje?</h2>
+        <p class="ajuda">Corrige um valor pela inflação oficial, mês a mês.</p>
+        <form id="formCorrecao" class="form-linha">
+          <label>Valor (R$)<input type="number" name="valor" min="0" step="0.01" value="1000" required></label>
+          <label>Desde<input type="month" name="de" value="2020-01" min="1995-01" required></label>
+          <label>Índice
+            <select name="indice"><option value="ipca">IPCA</option><option value="igpm">IGP-M</option></select>
+          </label>
+          <button type="submit" class="botao">Calcular</button>
+        </form>
+        <div id="resultadoCorrecao" class="resultado" aria-live="polite"></div>
+      </section>
+
+      <section class="cartao" aria-labelledby="t-populacao">
+        <h2 id="t-populacao">População do município</h2>
+        <p class="ajuda">Estimativa oficial mais recente do IBGE.</p>
+        <form id="formPopulacao" class="form-linha">
+          <label class="largo">Município<input type="text" name="municipio" value="Anápolis" required></label>
+          <label>UF<input type="text" name="uf" maxlength="2" placeholder="GO"></label>
+          <button type="submit" class="botao">Buscar</button>
+        </form>
+        <div id="resultadoPopulacao" class="resultado" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="cartao" aria-labelledby="t-sobrevivencia">
+      <div class="titulo-grafico">
+        <h2 id="t-sobrevivencia">Quantas empresas sobrevivem?</h2>
+        <div class="form-linha">
+          <label>Setor<select id="setor"></select></label>
+          <label>Porte
+            <select id="porte">
+              <option value="total">Todos</option>
+              <option value="1-9">1 a 9 empregados</option>
+              <option value="10-49">10 a 49 empregados</option>
+              <option value="50+">50 ou mais</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="legendaSobrevivencia" class="legenda"></div>
+      <div id="graficoSobrevivencia" class="grafico"></div>
+      <p id="textoSobrevivencia" class="fonte"></p>
+    </section>
+
+    <section class="cartao" id="conferencia" aria-labelledby="t-conferencia">
+      <h2 id="t-conferencia">Conferido com as ferramentas oficiais</h2>
+      <p class="ajuda">A correção de valores foi comparada com a <a href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirFormCorrecaoValores.do?method=exibirFormCorrecaoValores" target="_blank" rel="noopener">Calculadora do Cidadão</a>, do Banco Central:</p>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Correção</th><th>Este site</th><th>Banco Central</th></tr></thead>
+          <tbody>
+            <tr><td>R$ 1.000 pelo IPCA, jan/2020 a out/2026</td><td>R$ 1.448,54</td><td>R$ 1.448,54</td></tr>
+            <tr><td>R$ 2.500 pelo IPCA, jul/2015 a dez/2024</td><td>R$ 4.118,24</td><td>R$ 4.118,24</td></tr>
+            <tr><td>R$ 1.000 pelo IGP-M, jan/2020 a out/2026</td><td>R$ 1.638,63</td><td>R$ 1.638,63</td></tr>
+            <tr><td>R$ 5.000 pelo IGP-M, mar/2010 a ago/2019</td><td>R$ 8.940,32</td><td>R$ 8.940,32</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ajuda">O IPCA de 12 meses calculado mês a mês bateu com a série oficial do IBGE em 24 de 24 meses. O modelo de sobrevivência foi comparado com uma versão independente em R e deu o mesmo resultado.</p>
+    </section>
+
+    <section class="cartao muse" aria-labelledby="t-muse">
+      <h2 id="t-muse">Use dentro do Muse</h2>
+      <p>O Muse, o agente de IA da Meta, pode usar estes dados como um conector. Cole no chat do Muse:</p>
+      <pre id="promptMuse">Crie um conector personalizado chamado "Dados do Brasil" para o servidor MCP remoto
+<span id="enderecoMcp"></span>
+Ele usa Streamable HTTP (só POST, sem sessão) e não precisa de autenticação.
+Salve como skill para eu usar nas próximas conversas.
+Depois de criar, use a ferramenta o_que_posso_perguntar e me mostre o que posso perguntar.</pre>
+      <button type="button" class="botao secundario" id="copiarPrompt">Copiar</button> <span id="copiado" role="status"></span>
+      <p>O Muse vai mostrar as 4 ferramentas com os números de hoje e exemplos de perguntas. Depois, é só perguntar em português:</p>
+      <ul class="perguntas">
+        <li>Quanto valem hoje R$ 1.000 de janeiro de 2020?</li>
+        <li>Qual a inflação dos últimos 12 meses?</li>
+        <li>Quantas empresas de comércio fecham antes de 5 anos?</li>
+        <li>Qual setor tem mais empresas sobrevivendo?</li>
+        <li>Como o dólar se comportou no último ano?</li>
+        <li>Qual a população de Anápolis?</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="conteudo rodape">
+    <p><strong>Fontes:</strong> Banco Central do Brasil (Sistema Gerenciador de Séries Temporais, SGS) e IBGE (SIDRA: Demografia das Empresas, tabela 9949; Estimativas da População, tabela 6579). Os dados são buscados na fonte a cada consulta, com cache de até uma hora.</p>
+    <p>A sobrevivência considera só empresas com empregado assalariado. A projeção de 10 anos vem de um modelo de Weibull ajustado às taxas do IBGE e não é um dado oficial.</p>
+    <p class="autor">Feito por <a href="https://www.linkedin.com/in/lucasvieiradf" target="_blank" rel="noopener">Lucas Vieira</a> · Ciência de Dados e Automações</p>
+  </footer>
+
+  <div id="dica" class="dica" role="tooltip" hidden></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

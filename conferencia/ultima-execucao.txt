@@ -1,0 +1,11 @@
+1) Correção de valores x Calculadora do Cidadão (Banco Central)
+
+OK  IPCA  2020-01 a 2026-10  R$ 1000 -> nosso R$ 1448.54 (fator 1.44853612) | oficial R$ 1448.54 (fator 1.44853610)
+OK  IPCA  2015-07 a 2024-12  R$ 2500 -> nosso R$ 4118.24 (fator 1.64729751) | oficial R$ 4118.24 (fator 1.64729750)
+OK  IPCA  1995-01 a 2005-12  R$ 100 -> nosso R$ 249.44 (fator 2.49437827) | oficial R$ 249.44 (fator 2.49437830)
+OK  IGPM  2020-01 a 2026-10  R$ 1000 -> nosso R$ 1638.63 (fator 1.63863172) | oficial R$ 1638.63 (fator 1.63863170)
+OK  IGPM  2010-03 a 2019-08  R$ 5000 -> nosso R$ 8940.32 (fator 1.78806487) | oficial R$ 8940.32 (fator 1.78806490)
+
+2) IPCA de 12 meses calculado com os meses x série oficial 13522 (IBGE)
+
+24 de 24 meses iguais (tolerância de 0,01 ponto por arredondamento).
